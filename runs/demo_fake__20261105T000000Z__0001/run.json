@@ -1,0 +1,1 @@
+{"created_utc":"2026-11-05T00:00:00Z","description":"FAKE run for pipeline testing only — not a real back-test","engine":{"name":"fake","version":"0"},"run_label":"demo_fake__20261105T000000Z__0001","sample":{"end":"2025-02-28","split":"in_sample","start":"2025-01-01"},"seed":42,"spec_version":"1.0","strategy_id":"demo_fake"}

@@ -1,0 +1,10 @@
+node_modules/
+artifacts/
+cache/
+types/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+ignition/deployments/chain-31337/

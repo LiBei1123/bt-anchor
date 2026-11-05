@@ -1,0 +1,21 @@
+{
+  "name": "bt-anchor",
+  "version": "1.0.0",
+  "description": "MSBD5017 group project: blockchain-anchored back-testing evidence",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "demo": "python3 evidence/make_fake_pack.py && hardhat run scripts/demo_local.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3.0.7",
+    "chai": "^5.3.3",
+    "ethers": "^6.17.0",
+    "hardhat": "3.21.2",
+    "mocha": "^11.8.0",
+    "solc": "0.8.28"
+  },
+  "type": "module"
+}
