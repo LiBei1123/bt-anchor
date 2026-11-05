@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-96896743aed07fe53ab1fdd861c518f1fab9bcf8",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.21.2"
+  },
+  "userSourceNameMap": {
+    "contracts/BacktestAnchor.sol": "project/contracts/BacktestAnchor.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/BacktestAnchor.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\n/// @title BacktestAnchor\n/// @notice Write-once, append-only registry of back-test evidence packs.\n///         Each record binds (submitter, runId) to the Merkle root of an\n///         evidence pack (see docs/EVIDENCE_PACK_SPEC.md).\n/// @dev    Design choices:\n///         - No owner, no admin, no upgrade, no delete: nobody (including us)\n///           can change or remove a record after it is written.\n///         - Records are keyed by (submitter, runId), so a third party cannot\n///           front-run our runId and block us; a verifier checks that the\n///           submitter is the team's published address.\n///         - anchorCount[submitter] is a public, monotonic trial counter: it\n///           shows how many runs an address has anchored in total.\ncontract BacktestAnchor {\n    struct Record {\n        bytes32 root;        // Merkle root of the evidence pack (SHA-256)\n        uint64 timestamp;    // block.timestamp when anchored\n        uint64 blockNumber;  // block.number when anchored\n        uint64 index;        // 1-based position in submitter's history\n    }\n\n    /// submitter => runId => record\n    mapping(address => mapping(bytes32 => Record)) private _records;\n\n    /// submitter => number of runs anchored so far (trial counter)\n    mapping(address => uint64) public anchorCount;\n\n    /// global number of anchors across all submitters\n    uint64 public totalAnchors;\n\n    event Anchored(\n        address indexed submitter,\n        bytes32 indexed runId,\n        bytes32 root,\n        uint64 index,\n        uint64 timestamp\n    );\n\n    error ZeroRoot();\n    error ZeroRunId();\n    error AlreadyAnchored(address submitter, bytes32 runId);\n\n    /// @notice Anchor the Merkle root of one run's evidence pack.\n    /// @param root  SHA-256 Merkle root of the evidence pack.\n    /// @param runId bytes32 run identifier = SHA-256(UTF-8 run label).\n    function anchor(bytes32 root, bytes32 runId) external returns (uint64 index) {\n        if (root == bytes32(0)) revert ZeroRoot();\n        if (runId == bytes32(0)) revert ZeroRunId();\n        Record storage r = _records[msg.sender][runId];\n        if (r.timestamp != 0) revert AlreadyAnchored(msg.sender, runId);\n\n        index = ++anchorCount[msg.sender];\n        unchecked { ++totalAnchors; }\n\n        r.root = root;\n        r.timestamp = uint64(block.timestamp);\n        r.blockNumber = uint64(block.number);\n        r.index = index;\n\n        emit Anchored(msg.sender, runId, root, index, uint64(block.timestamp));\n    }\n\n    /// @notice Read a record. Returns all zeros if it does not exist.\n    function getRecord(address submitter, bytes32 runId)\n        external\n        view\n        returns (bytes32 root, uint64 timestamp, uint64 blockNumber, uint64 index)\n    {\n        Record storage r = _records[submitter][runId];\n        return (r.root, r.timestamp, r.blockNumber, r.index);\n    }\n\n    /// @notice True iff `submitter` anchored exactly `root` under `runId`.\n    function isAnchored(address submitter, bytes32 runId, bytes32 root) external view returns (bool) {\n        Record storage r = _records[submitter][runId];\n        return r.timestamp != 0 && r.root == root;\n    }\n\n    /// @notice Check a Merkle inclusion proof on-chain (same rules as\n    ///         evidence/merkle.py): leaf = SHA256(0x00 || name || 0x00 || fileHash),\n    ///         node = SHA256(0x01 || left || right). `isRight[i]` is true when\n    ///         proof[i] sits to the RIGHT of the running hash.\n    function verifyProof(\n        bytes32 root,\n        string calldata name,\n        bytes32 fileHash,\n        bytes32[] calldata proof,\n        bool[] calldata isRight\n    ) external pure returns (bool) {\n        require(proof.length == isRight.length, \"length mismatch\");\n        bytes32 h = sha256(abi.encodePacked(bytes1(0x00), bytes(name), bytes1(0x00), fileHash));\n        for (uint256 i = 0; i < proof.length; i++) {\n            h = isRight[i]\n                ? sha256(abi.encodePacked(bytes1(0x01), h, proof[i]))\n                : sha256(abi.encodePacked(bytes1(0x01), proof[i], h));\n        }\n        return h == root;\n    }\n}\n"
+      }
+    }
+  }
+}

@@ -71,7 +71,7 @@ build_pack(d)                                # 生成 pack.json；缺必需文�
 - **相关性 / 风险平价**：`data/processed/close_aligned_wide.csv`，列为 `date,BTC,ETH,SPY,QQQ`，都是复权收盘价、对齐到交易日，可以直接 `pct_change()`。
 - **数据源对比表（Birdeye vs OKX）**：我们正式用的是 **Binance 现货 BTCUSDT/ETHUSDT 日 K**（UTC 切日）和 **Yahoo Finance SPY/QQQ**（复权）。对比表里请加一行说明我们为什么选 Binance：免费、无需 API key、历史从 2017 年开始、UTC 切日规则明确。另外要注意 **USDT ≠ USD**，2022 年 5 月 UST 崩盘时 USDT 曾短暂脱锚。
 - **数据质量**：`data/processed/data_quality_report.md` 记录了去重、缺失、异常值和复权处理，报告里可以直接引用。
-- **成本表**：每次上链都会生成 `anchors/<label>.json`，里面有 `gas_used`、`effective_gas_price_wei`、`fee_wei`、`explorer_tx`。参考值：部署约 527k gas，每次锚定约 114k gas（第 8 步我会出正式的统计）。
+- **成本表**：每次上链都会生成 `anchors/<label>.json`，里面有 `gas_used`、`effective_gas_price_wei`、`fee_wei`、`explorer_tx`。参考值：本地链（旧 gas 规则，等同目前主网）部署约 527k、锚定约 114k gas；Sepolia 已于 2026-10-06 升级 Glamsterdam（EIP-8037 提高了写入新存储的 gas），首次锚定实测 460,167 gas。第 8 步我会出正式统计。
 - **演示**：`npm run demo` 会在本地链上依次演示部署、锚定、读回、试图覆盖（被拒绝）、链上 Merkle 证明（真文件通过、篡改的不通过），不需要钱包。测试网的 tx 链接我部署后发群里。
 - **引言和结论里的说法要准确**，请看规范 §9"能证明什么，不能证明什么"。特别注意：**锚定只能证明文件没被改，证明不了价格数据本身是对的**；历史区间上的"样本外"测试也证明不了我们事先没偷看过数据。
 
