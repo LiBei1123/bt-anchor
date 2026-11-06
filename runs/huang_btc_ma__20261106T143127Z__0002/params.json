@@ -1,0 +1,1 @@
+{"annualization":252,"asset":"BTC","fee_bps":10,"fill":"next_open","initial_cash":100000,"parameters":{"fast":5,"slow":100},"selection":"in_sample_sharpe_first_tie","slippage_bps":5,"strategy":"ma","terminal":"mark_to_close","warmup":"prior observations; reset cash and positions at split"}

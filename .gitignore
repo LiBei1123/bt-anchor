@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 .env
 ignition/deployments/chain-31337/
+
+/experiments/
+/runs/huang_*
