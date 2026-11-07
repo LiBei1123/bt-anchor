@@ -1,0 +1,5 @@
+split,repeat,seconds
+in_sample,0,0.1046284000
+in_sample,1,0.0995213000
+out_of_sample,0,0.0787935000
+out_of_sample,1,0.0864609000
