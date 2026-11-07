@@ -1,0 +1,25 @@
+asset,strategy,split,run_label,parameters,total_return,sharpe,max_drawdown,byte_identical
+BTC,ma,in_sample,huang_btc_ma__20261107T130338Z__0001,"{""fast"": 5, ""slow"": 100}",11.93605125,1.15009666,-0.42163464,true
+BTC,ma,out_of_sample,huang_btc_ma__20261107T130338Z__0002,"{""fast"": 5, ""slow"": 100}",0.61247050,0.65517982,-0.33196232,true
+BTC,rsi,in_sample,huang_btc_rsi__20261107T130338Z__0001,"{""high"": 80, ""low"": 30, ""period"": 21}",3.27632401,0.78973176,-0.66730565,true
+BTC,rsi,out_of_sample,huang_btc_rsi__20261107T130338Z__0002,"{""high"": 80, ""low"": 30, ""period"": 21}",0.37023768,0.53433639,-0.39532095,true
+BTC,buy_hold,in_sample,huang_btc_buy_hold__20261107T130338Z__0001,{},1.85935487,0.60840511,-0.80990001,true
+BTC,buy_hold,out_of_sample,huang_btc_buy_hold__20261107T130338Z__0002,{},0.74861111,0.65401227,-0.52971766,true
+ETH,ma,in_sample,huang_eth_ma__20261107T130338Z__0001,"{""fast"": 10, ""slow"": 100}",13.76919245,1.02195098,-0.62241709,true
+ETH,ma,out_of_sample,huang_eth_ma__20261107T130338Z__0002,"{""fast"": 10, ""slow"": 100}",0.26297258,0.40594205,-0.43438703,true
+ETH,rsi,in_sample,huang_eth_rsi__20261107T130338Z__0001,"{""high"": 80, ""low"": 30, ""period"": 21}",2.83216244,0.69337271,-0.73600831,true
+ETH,rsi,out_of_sample,huang_eth_rsi__20261107T130338Z__0002,"{""high"": 80, ""low"": 30, ""period"": 21}",0.59656675,0.57328731,-0.67553450,true
+ETH,buy_hold,in_sample,huang_eth_buy_hold__20261107T130338Z__0001,{},1.68468563,0.64350246,-0.93507359,true
+ETH,buy_hold,out_of_sample,huang_eth_buy_hold__20261107T130338Z__0002,{},-0.04671431,0.30486413,-0.67553450,true
+SPY,ma,in_sample,huang_spy_ma__20261107T130338Z__0001,"{""fast"": 10, ""slow"": 100}",0.62990739,0.74135448,-0.22270336,true
+SPY,ma,out_of_sample,huang_spy_ma__20261107T130338Z__0002,"{""fast"": 10, ""slow"": 100}",0.51713690,1.34038411,-0.08405607,true
+SPY,rsi,in_sample,huang_spy_rsi__20261107T130338Z__0001,"{""high"": 80, ""low"": 30, ""period"": 21}",0.87158203,0.63036224,-0.33717265,true
+SPY,rsi,out_of_sample,huang_spy_rsi__20261107T130338Z__0002,"{""high"": 80, ""low"": 30, ""period"": 21}",0.65046068,1.22749263,-0.18755237,true
+SPY,buy_hold,in_sample,huang_spy_buy_hold__20261107T130338Z__0001,{},0.95111751,0.65015932,-0.33717265,true
+SPY,buy_hold,out_of_sample,huang_spy_buy_hold__20261107T130338Z__0002,{},0.65046068,1.22749263,-0.18755237,true
+QQQ,ma,in_sample,huang_qqq_ma__20261107T130338Z__0001,"{""fast"": 10, ""slow"": 100}",1.35139001,0.96959792,-0.18318005,true
+QQQ,ma,out_of_sample,huang_qqq_ma__20261107T130338Z__0002,"{""fast"": 10, ""slow"": 100}",0.39380978,0.79479174,-0.18332361,true
+QQQ,rsi,in_sample,huang_qqq_rsi__20261107T130338Z__0001,"{""high"": 80, ""low"": 30, ""period"": 14}",1.46186845,0.79629753,-0.35118716,true
+QQQ,rsi,out_of_sample,huang_qqq_rsi__20261107T130338Z__0002,"{""high"": 80, ""low"": 30, ""period"": 14}",0.76528701,1.36751330,-0.15685164,true
+QQQ,buy_hold,in_sample,huang_qqq_buy_hold__20261107T130338Z__0001,{},1.68634446,0.78587559,-0.35118716,true
+QQQ,buy_hold,out_of_sample,huang_qqq_buy_hold__20261107T130338Z__0002,{},0.72344798,1.02750683,-0.22768313,true

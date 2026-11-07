@@ -1,0 +1,1 @@
+{"created_utc":"20261107T130338Z","engine":{"name":"huang_bt","version":"1.0"},"run_label":"huang_eth_rsi__20261107T130338Z__0002","sample":{"end":"2026-10-30","split":"out_of_sample","start":"2024-01-01"},"seed":0,"spec_version":"1.0","strategy_id":"rsi"}
