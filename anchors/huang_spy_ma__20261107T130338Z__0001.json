@@ -1,0 +1,16 @@
+{
+  "run_label": "huang_spy_ma__20261107T130338Z__0001",
+  "run_id": "0x5d73e26070dca533cd317038495f73c92f3279286aebb7ab6cb884938c2be04c",
+  "merkle_root": "0x0b772c38c03e9230e4a514878ec4946cf4cfa58aad15417b48ed088d0a5f5a95",
+  "chain_id": "11155111",
+  "contract": "0xFF49136AD55F17a57A594FCa964E18E941978c59",
+  "submitter": "0xab4b27786a22FB5976989bDF37854e449D308fA6",
+  "tx_hash": "0x5ee0cc353d323217ff122dc99253c3a0cc25301fec04238b7a034c74ca34cf55",
+  "block_number": 12083886,
+  "block_timestamp": 1794057180,
+  "index": 22,
+  "gas_used": "264327",
+  "effective_gas_price_wei": "1000000000",
+  "fee_wei": "264327000000000",
+  "explorer_tx": "https://sepolia.etherscan.io/tx/0x5ee0cc353d323217ff122dc99253c3a0cc25301fec04238b7a034c74ca34cf55"
+}
