@@ -1,0 +1,14 @@
+{
+  "formal_packs": 24,
+  "formal_wall_seconds": 0.881733208,
+  "gas_total": 6343752,
+  "gas_median": 264327,
+  "gas_min": 264303,
+  "gas_max": 264327,
+  "fee_wei": 5816419639493559,
+  "bytes_avg": 68109.45833333333,
+  "bytes_min": 42852,
+  "bytes_max": 94445,
+  "storage_lower_bound_avg_gas": 42579166.666666664,
+  "analysis_wall_seconds": 1.083504999987781
+}

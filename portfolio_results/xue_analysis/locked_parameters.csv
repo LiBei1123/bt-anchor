@@ -1,0 +1,13 @@
+asset,strategy,parameters
+BTC,ma,"{""fast"": 20, ""slow"": 200}"
+BTC,rsi,"{""high"": 80, ""low"": 30, ""period"": 21}"
+BTC,buy_hold,{}
+ETH,ma,"{""fast"": 20, ""slow"": 100}"
+ETH,rsi,"{""high"": 80, ""low"": 30, ""period"": 21}"
+ETH,buy_hold,{}
+SPY,ma,"{""fast"": 20, ""slow"": 200}"
+SPY,rsi,"{""high"": 70, ""low"": 30, ""period"": 14}"
+SPY,buy_hold,{}
+QQQ,ma,"{""fast"": 5, ""slow"": 200}"
+QQQ,rsi,"{""high"": 80, ""low"": 30, ""period"": 21}"
+QQQ,buy_hold,{}
